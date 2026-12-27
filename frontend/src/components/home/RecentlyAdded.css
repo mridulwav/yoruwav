@@ -1,17 +1,19 @@
 .recentlyAddedSection {
-  margin: 0 20px 32px;
+  margin: 20px 20px 0px;
   color: var(--text);
 }
 
 .recentlyAddedTitle {
   display: flex;
-  align-items: baseline;
-  color: var(--accent-2);
-  margin: 0 0 20px;
+  gap: 10px;
+  align-items: center;
+  color: var(--text);
+  margin-bottom: 10px;
   font-size: 1.5rem;
   font-weight: 700;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+}
+.clock {
+  color: var(--accent);
 }
 
 .hashtags {
@@ -116,8 +118,7 @@
   border-radius: 12px;
   background: var(--bg-panel);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--bg-header) 32%, transparent);
-  transition:
-    box-shadow 250ms ease;
+  transition: box-shadow 250ms ease;
 }
 
 .posterwrapper img {

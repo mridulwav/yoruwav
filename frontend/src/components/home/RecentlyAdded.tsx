@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { getRecentlyAdded } from "../../services/homeservice";
 import "./RecentlyAdded.css";
 import { Link } from "react-router-dom";
@@ -72,7 +72,7 @@ export default function RecentlyAdded() {
   return (
     <section className="recentlyAddedSection">
       <h2 className="recentlyAddedTitle">
-        <span className="hashtags">##</span>
+        <Clock className="clock" />
         <span>Recently Added</span>
       </h2>
 
@@ -136,7 +136,9 @@ export default function RecentlyAdded() {
                       )}
 
                       <div className="animeOverlay">
-                        <p>{anime.description || "No description available."}</p>
+                        <p>
+                          {anime.description || "No description available."}
+                        </p>
                       </div>
                     </div>
                   </Link>
