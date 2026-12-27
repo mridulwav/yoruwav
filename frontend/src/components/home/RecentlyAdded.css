@@ -356,6 +356,8 @@
 .recentlyAddedBadge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 4px;
   min-height: 20px;
   padding: 3px 6px;
   border-radius: 4px;
@@ -369,6 +371,13 @@
   letter-spacing: 0.025em;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.recentlyAddedBadge svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--accent);
 }
 
 /* SUB / DUB, top left */
@@ -386,19 +395,36 @@
   color: var(--accent-2);
 }
 
+.recentlyAddedBadge--dub svg {
+  color: var(--accent-2);
+}
+
 /* Score, top right */
 .recentlyAddedScore {
   position: absolute;
   z-index: 2;
   top: 8px;
   right: 8px;
+  color: var(--accent-2);
 }
 
-/* "PG-13 · 23m", bottom left */
-.recentlyAddedDetails {
+/* Rating, duration and air date, bottom left */
+.recentlyAddedMetadata {
   position: absolute;
   z-index: 2;
   bottom: 8px;
   left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+}
+
+.recentlyAddedDetails,
+.recentlyAddedAired {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--text-soft);
 }

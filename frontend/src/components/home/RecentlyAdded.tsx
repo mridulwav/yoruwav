@@ -1,6 +1,13 @@
 import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  ClosedCaption,
+  Mic,
+  Star,
+} from "lucide-react";
 import { getRecentlyAdded } from "../../services/homeservice";
 import "./RecentlyAdded.css";
 import { Link } from "react-router-dom";
@@ -113,26 +120,44 @@ export default function RecentlyAdded() {
                       {(subCount !== null || dubCount !== null) && (
                         <div className="recentlyAddedLangs">
                           {subCount !== null && (
-                            <span className="recentlyAddedBadge">
-                              SUB {subCount}
+                            <span
+                              className="recentlyAddedBadge"
+                              aria-label={`${subCount} subtitled episodes`}
+                            >
+                              <ClosedCaption aria-hidden="true" />
+                              {subCount}
                             </span>
                           )}
                           {dubCount !== null && (
-                            <span className="recentlyAddedBadge recentlyAddedBadge--dub">
-                              DUB {dubCount}
+                            <span
+                              className="recentlyAddedBadge recentlyAddedBadge--dub"
+                              aria-label={`${dubCount} dubbed episodes`}
+                            >
+                              <Mic aria-hidden="true" />
+                              {dubCount}
                             </span>
                           )}
                         </div>
                       )}
                       {scoreText && (
                         <span className="recentlyAddedBadge recentlyAddedScore">
-                          ★ {scoreText}
+                          <Star size={13} fill="currentColor" aria-hidden="true" />
+                          {scoreText}
                         </span>
                       )}
-                      {details && (
-                        <span className="recentlyAddedBadge recentlyAddedDetails">
-                          {details}
-                        </span>
+                      {(details || anime.aired_on) && (
+                        <div className="recentlyAddedMetadata">
+                          {details && (
+                            <span className="recentlyAddedBadge recentlyAddedDetails">
+                              {details}
+                            </span>
+                          )}
+                          {anime.aired_on && (
+                            <span className="recentlyAddedBadge recentlyAddedAired">
+                              {anime.aired_on}
+                            </span>
+                          )}
+                        </div>
                       )}
 
                       <div className="animeOverlay">

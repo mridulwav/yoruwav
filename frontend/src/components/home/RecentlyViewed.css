@@ -14,7 +14,7 @@
   font-weight: 700;
 }
 
-.recently-viewed .anime-grid {
+.recently-viewed-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
   gap: 24px;
@@ -25,20 +25,47 @@
 
 .recently-viewed-card {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
   min-width: 0;
   aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
   color: var(--text);
   text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.recently-viewed-title {
+  display: flex;
+  flex: 0 0 24px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.recently-viewed-title span {
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .poster-wrapper {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--bg-hover);
 }
 
@@ -58,38 +85,21 @@
   pointer-events: none;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--bg-header) 46%, transparent),
-    transparent 55%
+    color-mix(in srgb, var(--bg-header) 88%, transparent),
+    color-mix(in srgb, var(--bg-header) 28%, transparent) 38%,
+    transparent 70%
   );
-}
-
-.recently-viewed-caption {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 12px;
-  background: color-mix(in srgb, var(--bg-header) 58%, transparent);
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 650;
-  line-height: 1.4;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.recently-viewed-caption span {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .recently-viewed-card:hover .recently-poster,
 .recently-viewed-card:focus-visible .recently-poster {
   transform: scale(1.07);
-  filter: brightness(0.94);
+  filter: brightness(0.82);
+}
+
+.recently-viewed-card:hover,
+.recently-viewed-card:focus-visible {
+  transform: translateY(-3px);
 }
 
 .recently-viewed-card:focus-visible {
@@ -102,21 +112,22 @@
     margin: 20px 12px;
   }
 
-  .recently-viewed .anime-grid {
+  .recently-viewed-grid {
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
     gap: 16px;
   }
 }
 
 @media (max-width: 480px) {
-  .recently-viewed .anime-grid {
+  .recently-viewed-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .recently-poster {
+  .recently-poster,
+  .recently-viewed-card {
     transition: none;
   }
 }

@@ -3,6 +3,7 @@ import {
   type AnimeHistory,
   getRecentlyViewed,
 } from "../../services/recentlyViewedService";
+import { Link } from "react-router-dom";
 import "./RecentlyViewed.css";
 
 export default function RecentlyViewedSection() {
@@ -13,17 +14,20 @@ export default function RecentlyViewedSection() {
   if (recentlyViewList.length === 0) return null;
 
   return (
-    <section className="recently-viewed">
-      <h2>Jump Back To</h2>
+    <section className="recently-viewed" aria-labelledby="recently-viewed-title">
+      <h2 id="recently-viewed-title">Jump Back To</h2>
 
-      <div className="anime-grid">
+      <div className="recently-viewed-grid">
         {recentlyViewList.map((anime) => (
-          <a
+          <Link
             key={anime.id}
-            href={`/anime/${anime.slug}`}
+            to={`/anime/${anime.slug}`}
             className="recently-viewed-card"
             aria-label={`Continue watching ${anime.title}`}
           >
+            <div className="recently-viewed-title">
+              <span>{anime.title}</span>
+            </div>
             <div className="poster-wrapper">
               <img
                 className="recently-poster"
@@ -33,11 +37,8 @@ export default function RecentlyViewedSection() {
               />
 
               <div className="poster-shadow" aria-hidden="true" />
-              <div className="recently-viewed-caption">
-                <span>{anime.title}</span>
-              </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
