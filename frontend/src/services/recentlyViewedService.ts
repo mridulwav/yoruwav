@@ -1,11 +1,7 @@
 import { getLocalData, setLocalData } from "./localstorage";
+import type { AnimeDetailStruct } from "../types/anime";
 
-export interface AnimeHistory {
-  id: number;
-  title: string;
-  slug: string;
-  poster: string;
-}
+export type AnimeHistory = AnimeDetailStruct;
 
 const KEY = "recentlyViewed";
 export function setRecentlyViewed(anime: AnimeHistory) {

@@ -16,95 +16,11 @@
 
 .recently-viewed-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 20px;
   margin: 0;
   width: 100%;
   align-items: stretch;
-}
-
-.recently-viewed-card {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  min-width: 0;
-  aspect-ratio: 3 / 4;
-  color: var(--text);
-  text-decoration: none;
-  transition: transform 0.25s ease;
-}
-
-.recently-viewed-title {
-  display: flex;
-  flex: 0 0 24px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.recently-viewed-title span {
-  flex: 1;
-  min-height: 0;
-  max-width: 100%;
-  overflow: hidden;
-  color: var(--text-soft);
-  font-size: 14px;
-  font-weight: 400;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.poster-wrapper {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-hover);
-}
-
-.recently-poster {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
-}
-
-.poster-shadow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--bg-header) 88%, transparent),
-    color-mix(in srgb, var(--bg-header) 28%, transparent) 38%,
-    transparent 70%
-  );
-}
-
-.recently-viewed-card:hover .recently-poster,
-.recently-viewed-card:focus-visible .recently-poster {
-  transform: scale(1.07);
-  filter: brightness(0.82);
-}
-
-.recently-viewed-card:hover,
-.recently-viewed-card:focus-visible {
-  transform: translateY(-3px);
-}
-
-.recently-viewed-card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
 }
 
 @media (max-width: 768px) {
@@ -113,7 +29,7 @@
   }
 
   .recently-viewed-grid {
-    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 16px;
   }
 }
@@ -125,9 +41,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .recently-poster,
-  .recently-viewed-card {
-    transition: none;
-  }
-}

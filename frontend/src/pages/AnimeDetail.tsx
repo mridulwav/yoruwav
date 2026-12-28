@@ -44,12 +44,7 @@ export default function AnimeDetail() {
   useEffect(() => {
     if (!anime) return;
 
-    setRecentlyViewed({
-      id: anime.id,
-      title: anime.title,
-      slug: anime.slug,
-      poster: anime.poster,
-    });
+    setRecentlyViewed(anime);
   }, [anime]);
   if (!slug) {
     return (

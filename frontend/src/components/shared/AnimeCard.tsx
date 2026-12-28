@@ -4,6 +4,20 @@ import type genreAnime from "../../types/genre";
 import { getBadges } from "../../utils/animebadges";
 import "./AnimCard.css";
 
+type AnimeCardData = Pick<
+  genreAnime,
+  | "id"
+  | "title"
+  | "slug"
+  | "poster"
+  | "aired_on"
+  | "duration"
+  | "is_sub"
+  | "is_dub"
+  | "rating"
+  | "score"
+>;
+
 export default function AnimeCard({
   title,
   poster,
@@ -14,7 +28,7 @@ export default function AnimeCard({
   is_dub,
   rating,
   score,
-}: genreAnime) {
+}: AnimeCardData) {
   const { subCount, dubCount, scoreText, details } = getBadges({
     duration,
     is_sub,
