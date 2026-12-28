@@ -17,6 +17,7 @@
 }
 
 .card-row {
+  border-radius: 10px;
   display: flex;
   gap: 16px;
   overflow-x: auto;

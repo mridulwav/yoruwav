@@ -8,11 +8,14 @@ import { TrendingNow } from "../components/home/TrendingNow";
 export default function Home() {
   return (
     <div className="home-page">
-      <Spotlight />
-      <TrendingNow/>
-      <RecentlyAdded />
-      <AllAnime />
-      <RecentlyViewdSection />
+      <div className="home-component-wrapper">
+        <Spotlight />
+
+        <TrendingNow />
+        <RecentlyAdded />
+        <AllAnime />
+        <RecentlyViewdSection />
+      </div>
     </div>
   );
 }
