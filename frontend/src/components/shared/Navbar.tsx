@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Menu, X, Search, Shuffle, Bookmark } from "lucide-react";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
+import { createPortal } from "react-dom";
 
 import {
   getAllGenre,
@@ -21,6 +22,7 @@ export default function Navbar() {
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchResultsRef = useRef<HTMLDivElement>(null);
 
   const { data: genre } = useQuery({
     queryKey: ["genres"],
@@ -31,9 +33,10 @@ export default function Navbar() {
   });
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
+      const target = event.target as Node;
       if (
-        searchRef.current &&
-        !searchRef.current.contains(event.target as Node)
+        !searchRef.current?.contains(target) &&
+        !searchResultsRef.current?.contains(target)
       ) {
         setSearchOpen(false);
       }
@@ -67,7 +70,7 @@ export default function Navbar() {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err instanceof Error ? err.message : "Failed to load spotlight",
+            err instanceof Error ? err.message : "Failed to search anime",
           );
           setAnimeList([]);
         }
@@ -144,74 +147,25 @@ export default function Navbar() {
         <div className="navbar-actions">
           <div className="navbar-tools">
             <form className="search-field" onSubmit={(e) => e.preventDefault()}>
-              <div ref={searchRef} className="search-container">
+              <div
+                ref={searchRef}
+                className="search-container"
+                onClick={() => setSearchOpen(true)}
+              >
                 <Search
                   className="search-field-icon"
                   size={18}
                   aria-hidden="true"
                 />
-                <input
-                  onClick={() => setSearchOpen(true)}
-                  type="search"
-                  placeholder="Search anime..."
-                  value={query}
-                  aria-expanded={query.trim().length >= 2}
-                  aria-controls="anime-search-results"
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-                {searchOpen && query.trim().length >= 2 && (
-                  <div
-                    className="search-results"
-                    id="anime-search-results"
-                    role="region"
-                    aria-label="Anime search results"
-                  >
-                    <div className="search-results-heading">
-                      <span>Search results</span>
-                      {!loading && !error && animeList.length > 0 && (
-                        <span className="search-results-count">
-                          {animeList.length}
-                        </span>
-                      )}
-                    </div>
-
-                    {loading && (
-                      <p className="search-results-message">Searching...</p>
-                    )}
-
-                    {!loading && error && (
-                      <p className="search-results-message">{error}</p>
-                    )}
-
-                    {!loading && !error && animeList.length === 0 && (
-                      <p className="search-results-message">No anime found.</p>
-                    )}
-
-                    {!loading &&
-                      animeList.map((anime) => (
-                        <a
-                          key={anime.id}
-                          className="search-result"
-                          href={`/anime/${anime.slug}`}
-                        >
-                          <img src={anime.poster} alt="" />
-                          <span className="search-result-details">
-                            <span className="search-result-title">
-                              {anime.title}
-                            </span>
-                            {anime.status && (
-                              <span className="search-result-meta">
-                                {anime.status}
-                              </span>
-                            )}
-                          </span>
-                        </a>
-                      ))}
-                  </div>
-                )}
+                <p>Search anime...</p>
               </div>
             </form>
-            <button className="search-btn">
+            <button
+              className="search-btn"
+              type="button"
+              aria-label="Search anime"
+              onClick={() => setSearchOpen(true)}
+            >
               <Search size={20} />
             </button>
             <button
@@ -235,6 +189,102 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
+
+      {searchOpen &&
+        createPortal(
+          <>
+            <div className="search-results-backdrop" aria-hidden="true" />
+            <div
+              ref={searchResultsRef}
+              className="search-results"
+              id="anime-search-results"
+              role="region"
+              aria-label="Anime search results"
+            >
+              <header className="search-results-header">
+                <div>
+                  <h2 className="search-results-title">Search anime</h2>
+                  <p className="search-results-subtitle">
+                    Find your next show to watch.
+                  </p>
+                </div>
+                <button
+                  className="search-results-close"
+                  type="button"
+                  aria-label="Close search"
+                  onClick={() => setSearchOpen(false)}
+                >
+                  <X size={20} />
+                </button>
+              </header>
+
+              <label className="search-results-input">
+                <Search size={18} aria-hidden="true" />
+                <input
+                  className="input-field"
+                  type="search"
+                  placeholder="Search anime..."
+                  value={query}
+                  autoFocus
+                  onChange={(event) => {
+                    const nextQuery = event.target.value;
+                    setQuery(nextQuery);
+                    setLoading(nextQuery.trim().length >= 2);
+                    setError("");
+                  }}
+                />
+              </label>
+
+              <div className="search-results-list" aria-live="polite">
+                {query.trim().length >= 2 && loading && (
+                  <p className="search-results-message">Searching...</p>
+                )}
+
+                {!loading && error && (
+                  <p className="search-results-message">{error}</p>
+                )}
+
+                {!loading && !error && query.trim().length < 2 && (
+                  <p className="search-results-message">
+                    Enter at least 2 characters to search.
+                  </p>
+                )}
+
+                {!loading &&
+                  !error &&
+                  query.trim().length >= 2 &&
+                  animeList.length === 0 && (
+                    <p className="search-results-message">No anime found.</p>
+                  )}
+
+                {!loading &&
+                  !error &&
+                  query.trim().length >= 2 &&
+                  animeList.map((anime) => (
+                    <Link
+                      key={anime.id}
+                      className="search-result"
+                      to={`/anime/${anime.slug}`}
+                      onClick={() => setSearchOpen(false)}
+                    >
+                      <img src={anime.poster} alt="" />
+                      <span className="search-result-details">
+                        <span className="search-result-title">
+                          {anime.title}
+                        </span>
+                        {anime.status && (
+                          <span className="search-result-meta">
+                            {anime.status}
+                          </span>
+                        )}
+                      </span>
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          </>,
+          document.body,
+        )}
 
       <div
         className={`overlay ${menuOpen ? "show" : ""}`}

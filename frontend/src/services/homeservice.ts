@@ -20,7 +20,9 @@ export function getPopularAnime(
 }
 
 export function SearchAnime(q: string): Promise<SearchResponse> {
-  const endpoint = `${API_ENDPOINTS.search.anime}` + `?q=${q.trim()}`;
+  const endpoint = `${API_ENDPOINTS.search.anime}?${new URLSearchParams({
+    q: q.trim(),
+  })}`;
   return apiGet<SearchResponse>(endpoint);
 }
 
