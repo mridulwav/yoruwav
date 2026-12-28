@@ -5,7 +5,9 @@ const start = async () => {
 
   try {
     await app.listen({
-      port: Number(process.env.PORT ?? 3000),
+      port: Number(
+        process.env.X_ZOHO_CATALYST_LISTEN_PORT ?? process.env.PORT ?? 3000,
+      ),
       host: "0.0.0.0",
     });
   } catch (error) {

@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "90613000000184001",
+      "name": "yoruwav",
+      "domain": {
+        "id": "50049369017",
+        "name": "yoruwav-60092605442.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60092605442",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

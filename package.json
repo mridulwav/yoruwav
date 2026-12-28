@@ -2,11 +2,11 @@
   "name": "9anime",
   "version": "1.0.0",
   "description": "",
-"scripts": {
-  "dev": "nodemon --watch src --ext js,ts --exec tsx src/server.ts",
-  "build": "tsc",
-  "start": "node dist/server.js"
-},
+  "scripts": {
+    "dev": "nodemon --watch src --ext js,ts --exec tsx src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
   "keywords": [],
   "type": "module",
   "dependencies": {
@@ -14,6 +14,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "dotenv": "^18.0.8",
     "fastify": "^5.12.7",
+    "zcatalyst-cli": "^1.30.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
