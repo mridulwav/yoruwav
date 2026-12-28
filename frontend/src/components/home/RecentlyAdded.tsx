@@ -141,7 +141,11 @@ export default function RecentlyAdded() {
                       )}
                       {scoreText && (
                         <span className="recentlyAddedBadge recentlyAddedScore">
-                          <Star size={13} fill="currentColor" aria-hidden="true" />
+                          <Star
+                            size={13}
+                            fill="currentColor"
+                            aria-hidden="true"
+                          />
                           {scoreText}
                         </span>
                       )}
