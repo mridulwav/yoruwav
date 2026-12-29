@@ -20,7 +20,7 @@ export async function buildApp() {
   }));
 
   await app.register(cors, {
-    origin: process.env.FRONTEND_URL || "http://localhost:5174",
+    origin: process.env.FRONTEND_URL || "https://www.yoruwav.kz.ci",
   });
   await app.register(homeRouters);
   await app.register(serachRoutes);
