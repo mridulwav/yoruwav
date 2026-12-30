@@ -19,9 +19,11 @@ export async function buildApp() {
     service: "anime-core-api",
   }));
 
-  await app.register(cors, {
-    origin: process.env.FRONTEND_URL || "https://www.yoruwav.kz.ci",
-  });
+  if (!process.env.X_ZOHO_CATALYST_LISTEN_PORT) {
+    await app.register(cors, {
+      origin: process.env.FRONTEND_URL || "https://www.yoruwav.kz.ci",
+    });
+  }
   await app.register(homeRouters);
   await app.register(serachRoutes);
   await app.register(detailRoutes);
