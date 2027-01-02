@@ -213,6 +213,16 @@
   outline-offset: 2px;
 }
 
+.episode-card--watched {
+  background: #1e63d6;
+  border-color: rgb(147 197 253 / 35%);
+}
+
+.episode-card--watched:hover {
+  background: #2874e8;
+  border-color: rgb(147 197 253 / 55%);
+}
+
 .episode-list-state {
   padding: 18px 10px;
   color: #aaa9b5;

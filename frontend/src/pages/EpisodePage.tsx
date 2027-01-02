@@ -4,6 +4,7 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { PlayCircle, Search } from "lucide-react";
 import { getAnimeDetail, getEpisodes } from "../services/detailservice";
+import { getWatchedEpisodes, setWatchedEpisode } from "../services/watchedService";
 import "./EpisodePage.css";
 
 interface EpisodePageProps {
@@ -14,6 +15,9 @@ export default function EpisodePage({ player }: EpisodePageProps) {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const [watchedIds, setWatchedIds] = useState<number[]>(() =>
+    getWatchedEpisodes(),
+  );
   const limit = 50;
   const searchTerm = search.trim();
   const episodeNumberSearch = searchTerm.match(/^(?:ep(?:isode)?\s*)?(\d+)$/i);
@@ -22,6 +26,8 @@ export default function EpisodePage({ player }: EpisodePageProps) {
     : null;
 
   function handleEpisodeClick(episodeId: number) {
+    setWatchedEpisode(episodeId);
+    setWatchedIds(getWatchedEpisodes());
     navigate(`/anime/${slug}/episodes/${episodeId}`);
   }
 
@@ -159,7 +165,11 @@ export default function EpisodePage({ player }: EpisodePageProps) {
                   key={episode.id}
                   type="button"
                   onClick={() => handleEpisodeClick(episode.id)}
-                  className="episode-card"
+                  className={
+                    watchedIds.includes(episode.id)
+                      ? "episode-card episode-card--watched"
+                      : "episode-card"
+                  }
                 >
                   <span className="episode-number">
                     EP {String(episode.episode_number).padStart(2, "0")}
